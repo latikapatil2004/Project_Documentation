@@ -1,0 +1,192 @@
+New Beneficiary Management – Banking Application
+1. Feature overview
+The New Beneficiary Management feature allows a registered banking customer to add, view, modify (where permitted), and manage beneficiary bank account details for transferring funds.
+
+A beneficiary is an individual or organization to whom the customer wants to transfer money.
+
+The system must securely collect and validate beneficiary information before allowing the customer to initiate fund transfers.
+2. User roles
+User role	Responsibilities
+Customer	Adds, views, and manages beneficiaries.
+Banking System	Validates beneficiary information and processes requests.
+Authentication Service	Verifies customer identity using OTP or other authentication methods.
+Core Banking System	Validates bank account details and maintains beneficiary-related records.
+Compliance / Fraud Monitoring System	Performs risk checks and monitors suspicious activities.
+Bank Administrator	Manages beneficiary-related configurations, limits, and rules.
+3. Functional requirements
+FR-01: Access beneficiary management
+- The customer must be able to log in to the banking application.
+- The customer must navigate to the Fund Transfer or Payments section.
+- The system must display the Manage Beneficiary option.
+- The customer must be able to select Add New Beneficiary.
+FR-02: Select beneficiary type
+The system must allow the customer to select the beneficiary transfer type.
+
+Possible options:
+- Within the same bank (Intra-bank).
+- Other bank (Inter-bank).
+- International beneficiary (if supported).
+FR-03: Enter beneficiary information
+The system must display the required fields based on the selected beneficiary type.
+Field	Description	Mandatory
+Beneficiary Name	Full name of the account holder	Yes
+Bank Name	Name of the beneficiary's bank	Yes
+Account Number	Beneficiary's bank account number	Yes
+Confirm Account Number	Re-enter account number	Yes
+IFSC Code	Indian Financial System Code	Yes
+Account Type	Savings or Current	As per bank rules
+Nickname	Customer-defined beneficiary name	Optional
+FR-04: Validate beneficiary information
+The system must validate the entered information before submitting the request.
+
+Validation rules:
+1. Beneficiary name must not be empty.
+2. Account number must contain only permitted characters and follow the bank's configured length rules.
+3. Confirm account number must match the account number.
+4. IFSC code must follow the valid IFSC format.
+5. The system must verify that the IFSC code corresponds to a valid bank branch.
+6. Duplicate beneficiary records must be identified.
+7. The system must display appropriate error messages for invalid information.
+FR-05: Authenticate beneficiary addition
+- After entering beneficiary details, the customer must review the information.
+- The system must initiate the configured authentication process.
+- The customer must enter the OTP or complete the required authentication.
+- The system must validate the authentication response.
+- If authentication fails, the system must display an appropriate error message.
+- The system must not activate the beneficiary unless all required checks are successful.
+FR-06: Add beneficiary successfully
+- The system must submit the beneficiary information for processing.
+- The system must save the beneficiary details after successful validation and authentication.
+- The system must generate a unique beneficiary reference ID.
+- The system must display a successful beneficiary registration message.
+- The newly added beneficiary must appear in the beneficiary list.
+- The system must apply any configured activation waiting period before allowing fund transfers.
+FR-07: View beneficiary list
+The customer must be able to view all previously added beneficiaries.
+
+The beneficiary list must display:
+- Beneficiary name.
+- Bank name.
+- Masked account number.
+- IFSC code.
+- Beneficiary status.
+- Date of addition.
+FR-08: Manage beneficiary
+The customer must be able to:
+- View beneficiary details.
+- Delete an existing beneficiary.
+- Search for a beneficiary.
+- View the beneficiary's activation status.
+Editing account details should follow the bank's security policy. In many banking systems, changing account details requires deleting the existing beneficiary and adding a new one.
+FR-09: Beneficiary status management
+The system must support the following statuses:
+Status	Description
+Pending	Beneficiary request submitted but not fully processed.
+Active	Beneficiary is available for fund transfers.
+Inactive	Beneficiary is temporarily unavailable.
+Rejected	Beneficiary registration was unsuccessful.
+Deleted	Beneficiary has been removed from the active list.
+Blocked	Beneficiary is restricted due to security or compliance checks.
+4. End-to-end user flow
+New Beneficiary Registration Flow
+Start
+
+Customer Login
+
+Customer authenticates into the banking application.
+
+Navigate to Fund Transfer
+
+Select Manage Beneficiary.
+
+Select Add New Beneficiary
+
+Choose intra-bank or inter-bank.
+
+Enter Beneficiary Details
+
+Name, account number, IFSC and other required details.
+
+Validate Beneficiary Details
+
+Are Details Valid?
+
+No → Display error and allow correction.
+
+Yes → Continue.
+
+Review Beneficiary Details
+
+Complete OTP / Authentication
+
+Authentication Successful?
+
+No → Display error / retry according to policy.
+
+Yes → Submit request.
+
+Save Beneficiary Information
+
+Beneficiary Added Successfully
+
+Display confirmation and beneficiary status.
+
+Display Beneficiary in Beneficiary List
+
+End
+
+
+5. Business rules
+Rule ID	Business rule
+BR-01	Only authenticated customers can add beneficiaries.
+BR-02	Mandatory fields must be completed before submission.
+BR-03	Duplicate beneficiaries must not be added unless explicitly permitted by bank policy.
+BR-04	Beneficiary details must pass the required validation checks.
+BR-05	OTP verification or equivalent authentication must be completed where required.
+BR-06	Beneficiary activation must follow the bank's configured cooling period.
+BR-07	Fund transfers must not be permitted to pending, blocked, or deleted beneficiaries.
+BR-08	All beneficiary-related activities must be recorded in the audit log.
+BR-09	Beneficiary information must be securely stored and displayed with appropriate masking.
+6. Exception and error scenarios
+Scenario	Expected system response
+Invalid account number	Display an account number validation error.
+Invalid IFSC	Display an invalid IFSC message.
+Account numbers do not match	Display a mismatch error.
+Duplicate beneficiary	Display an existing beneficiary notification.
+Incorrect OTP	Display authentication failure.
+OTP expired	Ask the customer to request a new OTP.
+Banking server unavailable	Display a temporary service error.
+Beneficiary limit exceeded	Display the applicable beneficiary limit message.
+Beneficiary blocked	Prevent the customer from transferring funds.
+7. Acceptance criteria
+The feature will be considered complete when:
+1. The customer can successfully access beneficiary management.
+2. The customer can add a new beneficiary using valid information.
+3. The system validates all mandatory fields.
+4. Invalid information cannot be submitted successfully.
+5. The customer must complete the required authentication.
+6. Successfully added beneficiaries appear in the beneficiary list.
+7. Beneficiary status is displayed correctly.
+8. Duplicate and unauthorized beneficiary additions are handled correctly.
+9. Appropriate error messages are displayed for failed transactions.
+10. All beneficiary operations are securely recorded.
+8. Important clarification for the actual banking project
+The above is a general banking specification. The actual workflow depends on the bank's implementation and regulatory requirements.
+
+In particular, distinguish these three activities:
+- Beneficiary registration: Saving another person's bank account details.
+- Beneficiary activation: Making the registered account eligible for transfers.
+- Fund transfer: Actually transferring money to the beneficiary.
+These are three separate operations and should have separate functional requirements.
+9. Recommended project documentation structure
+If you are preparing this for a Business Analyst, QA, or development project, use this structure:
+Document	What it covers
+BRD	Business objective and scope
+FRD	Functional requirements
+User Stories	Customer and system expectations
+Use Case Document	Actors, preconditions, and postconditions
+Process Flow	End-to-end workflow
+Business Rules	Banking rules and validations
+Field Validation Matrix	Field-level validation
+Test Scenarios	Positive, negative, and edge cases
+Acceptance Criteria	Conditions for feature completion
