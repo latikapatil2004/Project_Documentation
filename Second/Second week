@@ -1,0 +1,305 @@
+1. Project Overview
+
+The AI-Based Smart Banking Security and Fraud Detection System (AOS) is a proposed application that monitors banking transactions, identifies suspicious activity, assigns a risk score, and helps authorized bank staff investigate possible fraud. The system combines configurable rules with machine-learning-based anomaly or fraud-risk detection. It should provide clear reasons for each alert and keep a traceable record of actions taken.
+
+Project objective: demonstrate how a bank can detect potentially fraudulent transactions early, prioritize alerts for investigation, and support consistent, auditable decisions.
+
+2. Project Scope and Assumptions
+
+Prototype scope: use a synthetic or properly anonymized transaction dataset; do not use real customer banking data.
+
+Detection scope: unusual transaction amount, unusual transaction frequency/velocity, unfamiliar device or location signal, repeated failed authentication events, and deviations from a customer's normal transaction pattern.
+
+Decision support: the system recommends a risk category and next action. A human reviewer handles consequential actions in the prototype.
+
+Integration scope: simulate transaction input through a form, CSV upload, or mock API. A live connection to a bank's core banking/payment systems is outside the initial student-project scope.
+
+Not in scope for the first version: guaranteeing fraud prevention, automatically freezing real accounts, or making legally binding compliance decisions.
+
+3. User Roles and Responsibilities
+
+Role
+
+Responsibilities
+
+Customer
+
+Views own transaction history and notifications; confirms whether a flagged transaction is recognized; can submit a dispute or report an issue. Can access only their own information.
+
+Fraud Analyst / Investigator
+
+Views assigned alerts, examines transaction details and risk reasons, records investigation notes, requests customer verification, and recommends a case outcome.
+
+Bank Manager / Supervisor
+
+Reviews escalated or high-risk cases, assigns cases, approves permitted actions, monitors team workload, and reviews fraud summary reports.
+
+System Administrator
+
+Creates and manages staff accounts, assigns role-based permissions, configures system settings, and reviews security/audit logs. Should not change investigation outcomes without an authorized workflow.
+
+ML / Data Analyst
+
+Prepares approved datasets, trains and evaluates the detection model, monitors model quality and drift, and proposes model updates. Model changes require review before release.
+
+Auditor / Compliance Reviewer
+
+Has read-only access to approved case records, model/rule versions, decision explanations, and audit history for review.
+
+4. Functional Requirements
+
+Functional requirements describe what the application must do.
+
+ID
+
+Feature
+
+Requirement
+
+FR-01
+
+User authentication
+
+The system shall allow registered users to sign in securely and sign out.
+
+FR-02
+
+Role-based access control
+
+The system shall show features and records according to the user's assigned role.
+
+FR-03
+
+Transaction ingestion
+
+The system shall accept transaction records through a form, CSV upload, or mock API.
+
+FR-04
+
+Data validation
+
+The system shall validate required fields, data types, duplicate transaction IDs, and invalid values before analysis.
+
+FR-05
+
+Transaction monitoring
+
+The system shall evaluate each accepted transaction using configured rules and available customer/context features.
+
+FR-06
+
+AI risk scoring
+
+The system shall generate a fraud-risk score or risk category using a trained model or a clearly labelled prototype scoring method.
+
+FR-07
+
+Explainable alerts
+
+For each flagged transaction, the system shall display the main reasons that contributed to the alert, such as unusual amount or rapid transaction frequency.
+
+FR-08
+
+Alert prioritization
+
+The system shall classify alerts into configurable levels such as Low, Medium, and High.
+
+FR-09
+
+Case management
+
+The system shall allow authorized analysts to open, assign, update, and close investigation cases.
+
+FR-10
+
+Investigation notes
+
+The system shall allow analysts to record evidence summaries, verification results, notes, and case outcomes.
+
+FR-11
+
+Customer verification
+
+The system shall support a simulated customer confirmation step for a flagged transaction.
+
+FR-12
+
+Escalation and approval
+
+The system shall allow high-risk cases to be escalated to a supervisor and record the approval or rejection.
+
+FR-13
+
+Notifications
+
+The system shall create in-app or simulated notifications for flagged activity and case updates.
+
+FR-14
+
+Dashboard and reports
+
+The system shall show transaction counts, alert counts by risk level, open cases, resolved cases, and date-filtered summaries.
+
+FR-15
+
+Audit trail
+
+The system shall record important events, including sign-in, alert creation, case assignment, status changes, and approvals.
+
+FR-16
+
+Model monitoring
+
+The system shall store model version and evaluation metrics and allow an authorized analyst to review model performance.
+
+FR-17
+
+Feedback capture
+
+The system shall record confirmed outcomes such as genuine transaction or suspected/confirmed fraud for later evaluation and model improvement.
+
+5. Non-Functional Requirements
+
+Security: Use HTTPS in deployment, password hashing, least-privilege access, secure session handling, and protected secrets.
+
+Privacy: Use synthetic/anonymized data; restrict access to customer and transaction information; define retention and deletion rules.
+
+Performance: For the prototype, target a clear and responsive result for a single transaction or a small batch; measure latency rather than claiming production-grade real-time performance.
+
+Reliability: Validate input, handle failed model/API calls gracefully, and avoid losing submitted transaction records.
+
+Explainability: Show human-readable alert reasons; do not present a model score as proof that a customer committed fraud.
+
+Auditability: Keep timestamps, actor IDs, action types, and relevant record IDs for important operations.
+
+Maintainability: Separate user interface, business logic, data storage, and model inference into manageable modules.
+
+6. End-to-End System Flow
+
+1. User signs in — The system authenticates the user and loads the dashboard permitted by their role.
+
+2. Transaction is received — A transaction arrives from a demo form, CSV file, or mock API.
+
+3. Input validation — The application checks required fields, formats, duplicate IDs, and data quality. Invalid records are rejected with a clear message.
+
+4. Feature preparation — The system derives analysis features such as amount deviation, transaction count in a time window, time-of-day pattern, and available device/location indicators.
+
+5. Detection — A rules engine and/or trained ML model evaluates the transaction. The prototype records which rules or model version were used.
+
+6. Risk classification — The decision layer maps the score and rules to Low, Medium, or High risk using configurable thresholds.
+
+7. Outcome routing — Low-risk transactions are marked for normal processing in the demo. Medium-risk transactions create an alert for review. High-risk transactions are escalated for urgent human review.
+
+8. Investigation — An analyst reviews the transaction, reasons, customer context, and related alerts; records notes and verification results.
+
+9. Supervisor decision — Where required, a supervisor reviews the recommendation and records an approval or rejection. The prototype must not freeze a real account.
+
+10. Case closure and feedback — The case is closed with an outcome. The outcome is stored for reporting and future model evaluation.
+
+11. Audit and reporting — The system updates dashboards and preserves the action history for authorized review.
+
+7. Simple Flow Diagram
+
+START
+  |
+User login -> Role/permission check
+  |
+Receive transaction (form / CSV / mock API)
+  |
+Validate transaction data
+  |---- Invalid ----> Show validation error -> END
+  |
+Prepare features -> Rules + AI/ML risk scoring
+  |
+Classify risk
+  |---- LOW ------> Mark normal in demo -> Audit log
+  |---- MEDIUM ---> Create analyst alert -> Investigation
+  |---- HIGH -----> Priority alert -> Analyst + supervisor review
+                                  |
+                        Record decision and notes
+                                  |
+                         Close case + feedback
+                                  |
+                         Dashboard / audit report
+                                  |
+                                 END
+
+8. Suggested Prototype Modules
+
+Authentication and role management
+
+Customer and account demo data
+
+Transaction entry and CSV import
+
+Fraud detection engine (rules + ML model)
+
+Risk score and alert explanation
+
+Fraud alert dashboard
+
+Investigation and case management
+
+Notifications (simulated)
+
+Reports and audit logs
+
+Model evaluation page
+
+9. Suggested Technology Stack (Adjust to Your Team)
+
+Frontend: React or HTML/CSS/JavaScript. Backend: Python with FastAPI or Flask. Data processing/model: pandas and scikit-learn. Database: PostgreSQL or MySQL. Charts: Chart.js or a similar library. Version control: Git and GitHub. This is a suggested student-project stack, not a mandatory banking production architecture.
+
+10. Day 1 Deliverables and Completion Checklist
+
+☐ Finalize project title, objective, scope, and assumptions.
+
+☐ Identify the six user roles and document their permissions.
+
+☐ Write and review FR-01 to FR-17.
+
+☐ Write the non-functional requirements.
+
+☐ Draw the end-to-end transaction-to-investigation flow.
+
+☐ Create a GitHub repository README containing the project overview and this requirements summary.
+
+☐ Do not claim that the prototype is production-ready or that it prevents all fraud.
+
+11. Acceptance Criteria for the First Demonstration
+
+A user can sign in and sees only the functions allowed for their role.
+
+A demo transaction can be submitted and validated.
+
+The system produces a risk category and displays understandable reasons.
+
+A flagged transaction appears in the analyst alert list.
+
+An analyst can add notes and update the case status.
+
+A high-risk case can be escalated to a supervisor.
+
+The system records key actions in an audit log.
+
+The dashboard displays basic counts and case status summaries.
+
+12. Design Notes and Important Limitations
+
+Fraud detection models can produce false positives (legitimate activity flagged as suspicious) and false negatives (fraud not detected). A risk score is a prioritization signal, not proof of fraud. The interface should expose alert reasons, support human review and overrides, record decisions, and monitor model performance over time. For a classroom prototype, demonstrate these safeguards with synthetic data and simulated actions.
+
+A practical first milestone is a working vertical slice: transaction input → validation → risk score → alert → analyst review → audit record. Build this before adding complex features such as graph analytics, multi-channel bank integrations, or automated response.
+
+13. Research References
+
+Microsoft Learn — Fraud detection architecture with Real-Time Intelligence: https://learn.microsoft.com/en-us/fabric/real-time-intelligence/architectures/fraud-detection
+
+NIST — Artificial Intelligence Risk Management Framework (AI RMF 1.0): https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf
+
+NIST — AI RMF Core: https://airc.nist.gov/airmf-resources/airmf/5-sec-core/
+
+Hong Kong Monetary Authority — Guidance on Transaction Monitoring, Screening and Suspicious Transaction Reporting: https://brdr.hkma.gov.hk/eng/doc-ldg/docId/getPdf/20230209-3-EN/20230209-3-EN.pdf
+
+Reserve Bank of India — AI-related publications and guidance: https://rbi.org.in/Scripts/FS_Publications.aspx?id=1306
+
+Visa — Fraud analytics in banking: https://www.visa.com/en-us/thought-leadership/risk-fraud/fraud-analytics-in-bankin
