@@ -1,0 +1,275 @@
+Research on HTTP and HTTPS
+
+1. Introduction
+
+HTTP and HTTPS are communication protocols used to transfer information between web browsers, mobile applications, and web servers over the internet. They follow a client-server communication model in which a client sends a request and the server returns a response. These protocols are essential for accessing websites, exchanging information, and connecting web applications with backend systems.
+
+2. HTTP (Hypertext Transfer Protocol)
+
+HTTP stands for Hypertext Transfer Protocol. It is an application-layer protocol used for communication between clients and web servers. When a user opens a website, the browser sends an HTTP request to the server. The server processes the request and sends an HTTP response containing the requested information.
+
+HTTP is a stateless protocol, which means that each request is treated independently. Additional mechanisms such as cookies, sessions, and tokens can be used to maintain user-related information across requests.
+
+Features of HTTP
+
+It follows a client-server architecture.
+
+It uses a request-response communication model.
+
+It is an application-layer protocol.
+
+It supports methods such as GET, POST, PUT, and DELETE.
+
+It uses status codes to indicate the result of a request.
+
+Standard HTTP communication does not encrypt the data in transit.
+
+Its default port number is 80.
+
+3. HTTPS (Hypertext Transfer Protocol Secure)
+
+HTTPS stands for Hypertext Transfer Protocol Secure. It is the secure version of HTTP. It uses Transport Layer Security (TLS) to protect communication between a client and a server.
+
+HTTPS provides encryption, authentication, and data integrity. Encryption helps prevent unauthorized parties from reading information during transmission. Authentication helps the browser verify the identity of the website using its digital certificate. Data integrity helps detect unauthorized modification of information during transmission.
+
+HTTPS is especially important for websites that handle sensitive information, such as banking applications, online payments, login systems, and personal accounts.
+
+Features of HTTPS
+
+It provides secure communication between clients and servers.
+
+It uses TLS to encrypt data during transmission.
+
+It helps authenticate the website through digital certificates.
+
+It protects the integrity of exchanged information.
+
+It helps protect against eavesdropping and man-in-the-middle attacks.
+
+Its default port number is 443.
+
+4. Difference Between HTTP and HTTPS
+
+Parameter
+
+HTTP
+
+HTTPS
+
+Full Form
+
+Hypertext Transfer Protocol
+
+Hypertext Transfer Protocol Secure
+
+Security
+
+Does not provide transport encryption
+
+Uses TLS encryption
+
+Default Port
+
+80
+
+443
+
+Data Transmission
+
+Data is transmitted without TLS encryption
+
+Data is protected using TLS
+
+Authentication
+
+Does not provide TLS-based server authentication
+
+Uses digital certificates for server authentication
+
+Data Integrity
+
+No TLS integrity protection
+
+Provides integrity protection through TLS
+
+URL
+
+Starts with http://
+
+Starts with https://
+
+Usage
+
+Non-sensitive communication
+
+Secure websites and applications
+
+Banking Applications
+
+Not suitable for sensitive banking communication
+
+Recommended for banking communication
+
+5. Working of HTTP
+
+The user enters a website address in a web browser.
+
+The browser identifies the web server.
+
+The browser sends an HTTP request to the server.
+
+The server receives and processes the request.
+
+The server sends an HTTP response.
+
+The browser displays the received content.
+
+6. Working of HTTPS
+
+The user opens an HTTPS website.
+
+The browser connects to the web server.
+
+The browser and server perform a TLS handshake.
+
+The server provides its digital certificate.
+
+The browser verifies the certificate and the connection is established securely.
+
+The browser and server exchange encrypted HTTP messages.
+
+The browser displays the received content.
+
+7. Common HTTP Request Methods
+
+Method
+
+Description
+
+GET
+
+Retrieves information from a server
+
+POST
+
+Sends information to a server
+
+PUT
+
+Creates or replaces a resource
+
+PATCH
+
+Updates part of a resource
+
+DELETE
+
+Deletes a specified resource
+
+HEAD
+
+Retrieves response headers without the response body
+
+8. Common HTTP Status Codes
+
+HTTP status codes are three-digit numbers returned by a server to indicate the result of a request.
+
+Status Code
+
+Meaning
+
+Description
+
+200
+
+OK
+
+Request completed successfully
+
+201
+
+Created
+
+A new resource was created
+
+301
+
+Moved Permanently
+
+Resource has a permanent new location
+
+302
+
+Found
+
+Temporary redirection
+
+400
+
+Bad Request
+
+Request contains invalid information
+
+401
+
+Unauthorized
+
+Authentication is required
+
+403
+
+Forbidden
+
+Access is not permitted
+
+404
+
+Not Found
+
+Requested resource does not exist
+
+500
+
+Internal Server Error
+
+Server encountered an unexpected error
+
+502
+
+Bad Gateway
+
+Server received an invalid response from another server
+
+503
+
+Service Unavailable
+
+Server is temporarily unable to handle the request
+
+9. Role of HTTPS in Banking Applications
+
+HTTPS plays an important role in banking applications because these systems process sensitive customer and financial information. During login, account access, and transaction processing, information travels between the user's device and the application server.
+
+Using HTTPS helps protect this information while it is being transmitted. It reduces the risk of unauthorized reading or modification of communication and helps users verify that they are communicating with the intended website.
+
+For an AI-powered banking transaction monitoring and fraud detection system, HTTPS should be used to secure communication between the frontend application and the Spring Boot backend APIs. It protects data during transmission, while additional security mechanisms such as authentication, authorization, password hashing, and database access controls are also required.
+
+10. Advantages of HTTPS
+
+Protects sensitive information during transmission.
+
+Encrypts communication between the browser and server.
+
+Helps verify the identity of the website.
+
+Detects unauthorized modification of transmitted data.
+
+Improves user confidence when accessing online services.
+
+Is essential for secure communication in banking and payment applications.
+
+11. Limitations of HTTP and HTTPS
+
+HTTP does not provide encryption through TLS, making transmitted information vulnerable to interception and modification.
+
+HTTPS protects communication in transit, but it does not guarantee that a website is trustworthy or that its backend system is secure. It also does not prevent every type of cyberattack. Secure application development, proper authentication, authorization, database protection, and regular security updates are still necessary.
